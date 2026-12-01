@@ -63,7 +63,7 @@ import matplotlib.pyplot as plt
 
 # I) Image Segmentation using Region of Interest
 
-image = cv2.imread('me.jpeg')
+image = cv2.imread('3-IMAGE.jpg')
 image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
 plt.imshow(image_rgb)
@@ -192,7 +192,7 @@ class_labels = {
     20: 'tvmonitor'
 }
 
-image = cv2.imread('friends.jpeg')
+image = cv2.imread('group.jpg')
 (h, w) = image.shape[:2]
 
 image_rgb = cv2.cvtColor(
