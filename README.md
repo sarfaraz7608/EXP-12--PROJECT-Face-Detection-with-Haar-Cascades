@@ -1,9 +1,9 @@
 @'
 # EXP-12 - PROJECT: Face Detection with Haar Cascades
 
-## Name: ELAKYA L
+## Name: SARFARAZ I
 
-## Reg No: 212225230066
+## Reg No: 212225230252
 
 ## Aim
 
