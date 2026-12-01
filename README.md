@@ -1,14 +1,13 @@
-# EXP-12: IMAGE PROCESSING PROJECT
+@'
+# EXP-12 - PROJECT: Face Detection with Haar Cascades
 
-## Student Details
+## Name: ELAKYA L
 
-**Name:** SARFARAZ I
-
-**Register Number:** 212225230252
+## Reg No: 212225230066
 
 ## Aim
 
-To implement image processing techniques using OpenCV and Python, including Region of Interest (ROI) segmentation, handwriting detection, and object detection using the MobileNet-SSD model.
+To implement image segmentation using Region of Interest, handwriting detection using edge detection and contours, and object detection using MobileNet-SSD using OpenCV and Python.
 
 ## Software Required
 
@@ -18,55 +17,67 @@ To implement image processing techniques using OpenCV and Python, including Regi
 - NumPy
 - Matplotlib
 
-## I) REGION OF INTEREST (ROI) SEGMENTATION
+## Algorithm
 
-### Algorithm
+### I) Image Segmentation using Region of Interest
 
-1. Import all the necessary modules.
-2. Read an image using `cv2.imread()`.
-3. Convert the image from BGR to RGB format.
-4. Display the original image using Matplotlib.
-5. Define the Region of Interest (ROI) coordinates.
-6. Create a blank mask using NumPy.
-7. Place the selected ROI on the mask.
-8. Apply the `cv2.bitwise_and()` operation to segment the ROI.
-9. Display the segmented ROI.
+1. Import the required libraries.
+2. Read the input image and convert it from BGR to RGB.
+3. Display the original image.
+4. Define the Region of Interest using the specified coordinates.
+5. Create a blank mask of the same size as the original image and place the ROI on the mask.
+6. Perform bitwise conjunction using `cv2.bitwise_and()`.
+7. Convert the segmented ROI to RGB and display the result.
 
-### Python Program
+### II) Handwriting Detection in an Image
+
+1. Import the required libraries and read the input image.
+2. Convert the image to grayscale.
+3. Apply Gaussian blur using a 5 × 5 kernel to reduce noise.
+4. Apply the Canny edge detector with thresholds 50 and 150.
+5. Display the Canny edge detection result.
+6. Find contours using `cv2.findContours()`.
+7. Filter contours based on area greater than 50.
+8. Draw bounding boxes around the detected contours.
+9. Display the handwriting detection result.
+
+### III) Object Detection with Labels using MobileNet-SSD
+
+1. Import the required libraries.
+2. Set the MobileNet-SSD configuration file and weights file.
+3. Load the pretrained model using `cv2.dnn.readNetFromCaffe()`.
+4. Create the class label dictionary.
+5. Read the input image and obtain its height and width.
+6. Convert the image to RGB and create a blob.
+7. Set the model input and perform forward propagation.
+8. Select detections with confidence greater than 0.5.
+9. Obtain the class index, label, and bounding box coordinates.
+10. Display the final object detection result.
+
+## Program
 
 ```python
 import cv2
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Step 1: Read the image and convert to RGB
-image = cv2.imread('3-IMAGE.jpg')
+# I) Image Segmentation using Region of Interest
 
-if image is None:
-    print("Error: Image not found!")
-    exit()
-
+image = cv2.imread('me.jpeg')
 image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
-# Step 2: Display the original image
 plt.imshow(image_rgb)
 plt.title("Original Image")
 plt.axis('on')
 plt.show()
 
-# Step 3: Define the Region of Interest (ROI)
 roi = image[100:420, 200:550]
 
-# Step 4: Create a blank mask
 mask = np.zeros_like(image)
-
-# Step 5: Place the ROI on the mask
 mask[100:420, 200:550] = roi
 
-# Step 6: Perform bitwise AND operation
 segmented_roi = cv2.bitwise_and(image, mask)
 
-# Step 7: Display the segmented ROI
 segmented_roi_rgb = cv2.cvtColor(
     segmented_roi,
     cv2.COLOR_BGR2RGB
@@ -76,82 +87,55 @@ plt.imshow(segmented_roi_rgb)
 plt.title("Segmented ROI")
 plt.axis('off')
 plt.show()
-```
 
-## II) HANDWRITING DETECTION IN AN IMAGE
 
-### Algorithm
+# II) Handwriting Detection in an Image
 
-1. Import the necessary modules.
-2. Read the input image using `cv2.imread()`.
-3. Convert the image into grayscale.
-4. Apply Gaussian Blur to reduce noise.
-5. Use Canny Edge Detection to identify edges.
-6. Find contours in the edge-detected image using `cv2.findContours()`.
-7. Filter contours based on area.
-8. Draw bounding boxes around the detected regions using `cv2.rectangle()`.
-9. Display the handwriting detection result.
+image = cv2.imread('note.jpg')
 
-### Python Program
+image_rgb = cv2.cvtColor(
+    image,
+    cv2.COLOR_BGR2RGB
+)
 
-```python
-import cv2
-import numpy as np
-import matplotlib.pyplot as plt
-
-# Step 1: Read the image
-image = cv2.imread('3-IMAGE.jpg')
-
-if image is None:
-    print("Error: Image not found!")
-    exit()
-
-image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-
-# Display Original Image
 plt.imshow(image_rgb)
 plt.title("Original Image")
 plt.axis('off')
 plt.show()
 
-# Step 2: Convert the image to grayscale
 gray_image = cv2.cvtColor(
     image,
     cv2.COLOR_BGR2GRAY
 )
 
-# Step 3: Apply Gaussian Blur
 blurred_image = cv2.GaussianBlur(
     gray_image,
     (5, 5),
     0
 )
 
-# Step 4: Apply Canny Edge Detection
 edges = cv2.Canny(
     blurred_image,
     50,
     150
 )
 
-# Display Canny Edge Detection
 plt.imshow(edges, cmap='gray')
 plt.title("Canny Edge Detection")
 plt.axis('off')
 plt.show()
 
-# Step 5: Find contours
 contours, _ = cv2.findContours(
     edges,
     cv2.RETR_EXTERNAL,
     cv2.CHAIN_APPROX_SIMPLE
 )
 
-# Step 6: Filter contours and draw bounding boxes
 result_image = image.copy()
 
 for contour in contours:
     if cv2.contourArea(contour) > 50:
+
         x, y, w, h = cv2.boundingRect(contour)
 
         cv2.rectangle(
@@ -162,55 +146,28 @@ for contour in contours:
             2
         )
 
-# Step 7: Display handwriting detection result
 plt.imshow(
-    cv2.cvtColor(result_image, cv2.COLOR_BGR2RGB)
+    cv2.cvtColor(
+        result_image,
+        cv2.COLOR_BGR2RGB
+    )
 )
+
 plt.title("Handwriting Detection")
 plt.axis('off')
 plt.show()
-```
 
-## III) OBJECT DETECTION WITH LABELS USING MOBILENET-SSD
 
-### Algorithm
+# III) Object Detection using MobileNet-SSD
 
-1. Import the necessary modules.
-2. Download and add the MobileNet-SSD configuration file and weights file.
-3. Load the pretrained model using `cv2.dnn.readNetFromCaffe()`.
-4. Define the class labels for object detection.
-5. Read the input image.
-6. Convert the image into a blob using `cv2.dnn.blobFromImage()`.
-7. Set the model input and perform object detection using `net.forward()`.
-8. Check the confidence value of each detected object.
-9. Draw bounding boxes and object labels on the image.
-10. Display the final object detection result using Matplotlib.
-
-### Required Model Files
-
-- `deploy.prototxt`
-- `mobilenet_iter_73000.caffemodel`
-
-Model reference: https://github.com/chuanqi305/MobileNet-SSD
-
-### Python Program
-
-```python
-import cv2
-import numpy as np
-import matplotlib.pyplot as plt
-
-# Step 1: Set configuration and weights files
 config_file = 'deploy.prototxt'
 weights = 'mobilenet_iter_73000.caffemodel'
 
-# Step 2: Load the pretrained MobileNet-SSD model
 net = cv2.dnn.readNetFromCaffe(
     config_file,
     weights
 )
 
-# Step 3: Define class labels
 class_labels = {
     0: 'background',
     1: 'aeroplane',
@@ -235,22 +192,19 @@ class_labels = {
     20: 'tvmonitor'
 }
 
-# Step 4: Read the image
-image = cv2.imread('3-IMAGE.jpg')
-
-if image is None:
-    print("Error: Image not found!")
-    exit()
-
+image = cv2.imread('friends.jpeg')
 (h, w) = image.shape[:2]
 
-# Step 5: Convert image to RGB
 image_rgb = cv2.cvtColor(
     image,
     cv2.COLOR_BGR2RGB
 )
 
-# Step 6: Create a blob for DNN processing
+plt.imshow(image_rgb)
+plt.title("Original Image for Object Detection")
+plt.axis('off')
+plt.show()
+
 blob = cv2.dnn.blobFromImage(
     image,
     0.007843,
@@ -258,11 +212,9 @@ blob = cv2.dnn.blobFromImage(
     127.5
 )
 
-# Step 7: Perform object detection
 net.setInput(blob)
 detections = net.forward()
 
-# Step 8: Process detected objects
 for i in range(detections.shape[2]):
 
     confidence = detections[0, 0, i, 2]
@@ -272,13 +224,13 @@ for i in range(detections.shape[2]):
         index = int(detections[0, 0, i, 1])
         label = class_labels[index]
 
-        box = detections[0, 0, i, 3:7] * np.array(
-            [w, h, w, h]
+        box = (
+            detections[0, 0, i, 3:7]
+            * np.array([w, h, w, h])
         )
 
         (startX, startY, endX, endY) = box.astype("int")
 
-        # Draw bounding box
         cv2.rectangle(
             image_rgb,
             (startX, startY),
@@ -287,7 +239,6 @@ for i in range(detections.shape[2]):
             2
         )
 
-        # Add object label
         cv2.putText(
             image_rgb,
             label,
@@ -298,32 +249,55 @@ for i in range(detections.shape[2]):
             2
         )
 
-# Step 9: Display the result
 plt.imshow(image_rgb)
 plt.title("Object Detection with MobileNet-SSD")
 plt.axis("off")
 plt.show()
+
 ```
 
 ## Output
-### 1.1. Original Image
-<img width="363" height="471" alt="image" src="https://github.com/user-attachments/assets/37765dad-e646-43e1-8246-1429db737860" />
+
+### I) Segmented ROI
+
+The original image is displayed and the specified Region of Interest is extracted using the given coordinates and displayed as the segmented ROI.
+
+**Input image**
+
+<img width="363" height="471" alt="Screenshot 2026-11-29 225840" src="https://github.com/user-attachments/assets/7a562aba-4f54-4d63-b5b2-2af49946c4ae" />
+
+**output image**
+
+<img width="371" height="454" alt="Screenshot 2026-11-29 225828" src="https://github.com/user-attachments/assets/dce8c80b-4e45-476c-8903-72d0466ccda3" />
 
 
-### 2. ROI Segmentation
-<img width="371" height="454" alt="image" src="https://github.com/user-attachments/assets/9c854044-5d31-475b-a052-485fd55889ee" />
 
-### 3.Canny Edge Detection
+### II) Handwriting Detection
 
-<img width="736" height="496" alt="image" src="https://github.com/user-attachments/assets/04257538-a9c4-4acc-97db-12738441819b" />
+The image is converted to grayscale and blurred. Canny edge detection is applied and contours with an area greater than 50 are detected. Bounding boxes are drawn around the detected regions.
+**input image**
+
+<img width="311" height="214" alt="image" src="https://github.com/user-attachments/assets/fed4bf73-bc1f-49c5-b401-16e541c5b7f9" />
+
+**Canny Edge detection**
+
+<img width="307" height="208" alt="image" src="https://github.com/user-attachments/assets/3b347a8d-c342-4f3e-b39f-646bc37c1664" />
+
+**Handwriting detection**
+
+<img width="312" height="211" alt="image" src="https://github.com/user-attachments/assets/b298f3e2-8184-46b6-856b-a089aa8dcd38" />
 
 
-### 4. Handwriting Detection
-<img width="706" height="498" alt="image" src="https://github.com/user-attachments/assets/8d4ad824-44f7-493b-984e-da12d814ba2c" />
 
-### 5. Object Detection Using MobileNet-SSD
-<img width="586" height="443" alt="image" src="https://github.com/user-attachments/assets/38a67d9b-f420-4579-8b75-faeb1ca9e3fa" />
+### III) Object Detection with MobileNet-SSD
+
+The MobileNet-SSD model detects objects with a confidence greater than 0.5. The detected objects are displayed with bounding boxes and their corresponding class labels.
+
+**object detection**
+
+<img width="318" height="243" alt="image" src="https://github.com/user-attachments/assets/b6e2d6c1-2e7f-460e-aa4e-ae4ed88d7f9d" />
+
 
 ## Result
 
-Thus, the image processing project was implemented successfully using OpenCV and Python. ROI segmentation, handwriting detection, and object detection using MobileNet-SSD were performed and the results were displayed successfully.
+Thus, image segmentation using Region of Interest, handwriting detection using Canny edge detection and contours, and object detection using MobileNet-SSD were implemented successfully using OpenCV and Python.
